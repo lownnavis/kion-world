@@ -10,13 +10,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: overworld-pack-publication
+  group: kion-world-pack-publication
   cancel-in-progress: false
 
 env:
   RELEASE_TAG: beta
-  RELEASE_TITLE: Overworld Beta
-  ASSET_PATH: overworld.zip
+  RELEASE_TITLE: Kion World Beta
+  ASSET_PATH: kion-world.zip
 
 jobs:
   publish:
@@ -60,7 +60,7 @@ jobs:
           echo "ARCHIVE_SHA=$archive_sha" >> "$GITHUB_ENV"
           git archive --format=zip --output="$ASSET_PATH" HEAD
           unzip -t "$ASSET_PATH"
-          unzip -Z1 "$ASSET_PATH" | grep -Fx "dimensions/overworld.json"
+          unzip -Z1 "$ASSET_PATH" | grep -Fx "dimensions/kion-world.json"
 
       - name: Publish beta release
         if: steps.release_marker.outputs.found != 'true'

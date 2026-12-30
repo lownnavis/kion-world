@@ -16,13 +16,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: overworld-pack-publication
+  group: kion-world-pack-publication
   cancel-in-progress: false
 
 env:
-  PACK_TITLE: Overworld
-  ASSET_PATH: overworld.zip
-  DIMENSION_PATH: dimensions/overworld.json
+  PACK_TITLE: Kion World
+  ASSET_PATH: kion-world.zip
+  DIMENSION_PATH: dimensions/kion-world.json
 
 jobs:
   publish:

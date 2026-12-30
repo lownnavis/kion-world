@@ -26,7 +26,7 @@ The [biome catalog](https://docs.volmitsoftware.com/iris/44-biome-catalog) shows
 
 ## Install
 
-1. Run `/iris download pack=overworld`.
+1. Run `/iris download pack=kion-world`.
 2. Restart the server.
 
 [Getting started](https://docs.volmitsoftware.com/iris/02-getting-started) shows how to create a world with it or replace the one you have.
@@ -55,7 +55,7 @@ The pack generates two things of Minecraft itself: the abandoned camps (Minecraf
 
 ## Pack publication
 
-An unmarked commit at the head of `master` updates the mutable `beta` prerelease. If the full head commit message contains the literal, case-sensitive marker `V+`, beta publication is skipped and that exact commit is published as a stable release instead. The release tag is the positive integer `version` in `dimensions/overworld.json`, and the flat-root release asset is `overworld.zip`.
+An unmarked commit at the head of `master` updates the mutable `beta` prerelease. If the full head commit message contains the literal, case-sensitive marker `V+`, beta publication is skipped and that exact commit is published as a stable release instead. The release tag is the positive integer `version` in `dimensions/kion-world.json`, and the flat-root release asset is `kion-world.zip`.
 
 Stable version tags are immutable. Increment the dimension version before marking another commit with `V+`; publication fails if that version tag already exists. Stable publication only checks the archive and dimension identity, creates the flat-root ZIP, and publishes it with the commit changes since the previous stable release. It does not clone or build Iris or run generation probes.
 
@@ -71,15 +71,15 @@ Before marking terrain or generation changes with `V+`, use Java 25 from a curre
 
 ```text
 ./gradlew --no-daemon :probe:genProbe \
-  -PprobePack=/absolute/path/to/overworld \
-  -PprobeDimension=overworld \
+  -PprobePack=/absolute/path/to/kion-world \
+  -PprobeDimension=kion-world \
   -PprobeWarmupChunks=64 \
   -PprobeMeasuredChunks=256 \
   -PprobeStudio=true
 
 ./gradlew --no-daemon :probe:hydrologyPackProbe \
-  -PprobePack=/absolute/path/to/overworld \
-  -PprobeDimension=overworld \
+  -PprobePack=/absolute/path/to/kion-world \
+  -PprobeDimension=kion-world \
   -PprobeSeeds=1,19,331,1337 \
   -PprobeMinimumTileX=8 \
   -PprobeMaximumTileX=23 \
@@ -89,8 +89,8 @@ Before marking terrain or generation changes with `V+`, use Java 25 from a curre
   -PprobeStudio=true
 
 ./gradlew --no-daemon :probe:generationOrderProbe \
-  -PprobePack=/absolute/path/to/overworld \
-  -PprobeDimension=overworld \
+  -PprobePack=/absolute/path/to/kion-world \
+  -PprobeDimension=kion-world \
   -PprobeSeed=77 \
   -PprobeMinimumChunkX=2048 \
   -PprobeMaximumChunkX=2051 \
@@ -102,6 +102,6 @@ Before marking terrain or generation changes with `V+`, use Java 25 from a curre
   -PprobeStudio=true
 ```
 
-The generation probe runs the canonical pack validator before creating its test engine. The hydrology probe scans 1,024 explicit seed-tile combinations and fails unless every required feature/profile selector is accepted. The generation-order probe requires identical block and biome output across forward, reverse, shuffled, and bounded-parallel generation. On a live Bukkit-family server, use `/iris pack validate pack=overworld`. [Iris Studio](https://github.com/VolmitSoftware/docs/blob/master/iris/studio/45-check-export.md#compile-an-iris-file) builds the `.iris` file.
+The generation probe runs the canonical pack validator before creating its test engine. The hydrology probe scans 1,024 explicit seed-tile combinations and fails unless every required feature/profile selector is accepted. The generation-order probe requires identical block and biome output across forward, reverse, shuffled, and bounded-parallel generation. On a live Bukkit-family server, use `/iris pack validate pack=kion-world`. [Iris Studio](https://github.com/VolmitSoftware/docs/blob/master/iris/studio/45-check-export.md#compile-an-iris-file) builds the `.iris` file.
 
-Both publication workflows build and integrity-check a flat-root `overworld.zip` from the exact triggering commit, then publish that archive. Generation probes remain an explicit pre-release QA step and are not part of publication.
+Both publication workflows build and integrity-check a flat-root `kion-world.zip` from the exact triggering commit, then publish that archive. Generation probes remain an explicit pre-release QA step and are not part of publication.

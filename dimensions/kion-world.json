@@ -190,7 +190,7 @@
     "minecraft:cinnabar_brick_slab": "minecraft:brick_slab",
     "minecraft:cinnabar_brick_wall": "minecraft:brick_wall"
   },
-  "name": "Overworld",
+  "name": "Kion World",
   "importedFeatures": {
     "enabled": true,
     "steps": [
